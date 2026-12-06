@@ -33,10 +33,10 @@ For more information about SixXS check http://www.sixxs.net
 
 %prep
 %setup -q -n %{name}
-%patch0 -p1
-%patch1 -p1 -b .run
-%patch2 -p1 -b .syslog-daemon
-%patch3 -p1
+%patch 0 -p1
+%patch 1 -p1 -b .run
+%patch 2 -p1 -b .syslog-daemon
+%patch 3 -p1
 
 # fix executable permissions on non-executable content
 # so debuginfo can pick them up properly
