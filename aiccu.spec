@@ -21,7 +21,7 @@ Patch2:		aiccu-syslog-daemon.patch
 Patch3:		aiccu-gnutls34.patch
 BuildRequires:	make
 BuildRequires:	gnutls-devel
-BuildRequires:	systemd-units
+BuildRequires:	systemd-rpm-macros
 Requires:	iproute2
 
 %description
