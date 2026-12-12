@@ -49,11 +49,17 @@ find . -type f -not -name rules -and -not -name *init* -exec chmod a-x \{\} \;
 %install
 %makeinstall_std
 
+# The makefile copies the client to /usr/sbin. %{_sbindir} is /usr/bin.
+mkdir -p %{buildroot}%{_sbindir}
+mv %{buildroot}/usr/sbin/aiccu %{buildroot}%{_sbindir}/aiccu
+rmdir %{buildroot}/usr/sbin || :
+
 # remove old-style init script
 rm %{buildroot}%{_sysconfdir}/init.d/*
 
 mkdir -p %{buildroot}%{_unitdir}
 install -p %{SOURCE1} %{buildroot}%{_unitdir}/
+sed -i 's|/usr/sbin/|%{_sbindir}/|g' %{buildroot}%{_unitdir}/aiccu.service
 
 %files
 %doc doc/README doc/LICENSE
